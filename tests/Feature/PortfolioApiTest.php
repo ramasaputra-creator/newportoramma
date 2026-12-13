@@ -183,5 +183,10 @@ class PortfolioApiTest extends TestCase
             ->assertSee('Portfolio CMS')
             ->assertSee('projectImagePreview', false)
             ->assertSee('projectDeleteDialog', false);
+
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('adminLoginForm', false)
+            ->assertSee('Masuk administrator');
     }
 }

@@ -17,8 +17,8 @@ Aplikasi portofolio pembelajaran dengan Laravel, Tailwind CSS v4, MySQL, REST AP
 - Identitas halaman: Ramma Saputra, NPM 24312112, IF 24 Cx, Universitas Teknokrat Indonesia. Tanggal lahir hanya ditampilkan karena diminta secara eksplisit; hapus bila tidak ingin mempublikasikannya.
 - Profil publik memakai email `ramasaputratekno@gmail.com` dan GitHub `https://github.com/ramasaputra-creator`; LinkedIn tidak diberikan.
 - Pengalaman, proyek, dan sertifikat masih berisi contoh pembelajaran; ganti dengan data milikmu. Sertifikat contoh tetap diberi label dan bukan bukti sertifikat asli. CV saat ini masih berkas contoh.
-- Screenshot Postman/Thunder Client, halaman welcome beserta identitas, database, dan Tinker belum dibuat. Jalankan aplikasi dan ambil bukti asli; jangan memakai contoh data sebagai bukti pribadi.
-- Repository GitHub `ramasaputra-creator/newportoramma` sudah dikonfigurasi. Branch tugas yang sudah dikirim: `Lat-3_LandingPage`, `Lat-4a_SetupLaravel`, `Lat-4b_DatabaseModel`, `Lat-5a_RestAPI_GET`, `Lat-5b_RestAPI_POST`, `Lat-6_FetchIntegrasi`, `Lat-7_AdminCRUD`, dan `Lat-8_Deployment`. Pastikan visibilitas repository disetel ke **Public** pada GitHub.
+- Koleksi Postman untuk endpoint GET/POST ada di `postman/portfolio-api.postman_collection.json`. Screenshot Postman/Thunder Client, halaman welcome, database, dan Tinker masih perlu diambil sendiri sebagai bukti asli; jangan memakai data contoh sebagai bukti pribadi.
+- Repository GitHub `ramasaputra-creator/newportoramma` sudah diverifikasi **Public**. Branch tugas yang sudah dikirim: `Lat-3_LandingPage`, `Lat-4a_SetupLaravel`, `Lat-4b_DatabaseModel`, `Lat-5a_RestAPI_GET`, `Lat-5b_RestAPI_POST`, `Lat-6_FetchIntegrasi`, `Lat-7_AdminCRUD`, dan `Lat-8_Deployment`.
 - Hosting gratis InfinityFree dipilih sebelumnya, tetapi rubrik Modul 8 meminta Railway/Render dan cloud database. Akun/subdomain hosting belum disiapkan; pilihan hosting perlu dipastikan sebelum deployment. Jangan kirim kata sandi atau rahasia hosting.
 - Dump SQL sudah diuji pada MySQL 8.4 di skema validasi sementara, dengan jumlah data: 1 profil, 7 skill, 3 proyek, 8 relasi pivot, 2 pengalaman, dan 2 sertifikat. Skema uji telah dihapus setelah verifikasi.
 
@@ -73,7 +73,7 @@ InfinityFree tidak menyediakan akses shell/Artisan atau Node.js pada free hostin
 2. Siapkan aset dengan `npm ci` lalu `npm run build`. Siapkan dependency produksi dengan `composer install --no-dev`, kemudian jalankan `composer dump-autoload --no-dev --optimize=false` untuk menghindari file autoloader besar yang dapat ditolak shared hosting.
 3. Impor SQL di atas pada database yang dipilih. Jalankan migrasi baru di database lokal dahulu dan perbarui dump SQL sebelum mengunggah setiap perubahan skema karena Artisan tidak tersedia di hosting.
 4. Buat `.env` produksi lokal dari template, isi kredensial database hosting, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` HTTPS domain, `SESSION_DRIVER=file`, `CACHE_STORE=file`, dan `QUEUE_CONNECTION=sync`. Buat `APP_KEY` sendiri; jangan kirim atau commit `.env`.
-5. Upload proyek Laravel termasuk `vendor/` dan aset `public/build/` ke `htdocs`; jangan upload `node_modules/`. Root [.htaccess](.htaccess) mengarahkan request ke `public/` dan menolak akses langsung ke file/folder internal. InfinityFree memakai `htdocs` sebagai document root tetap, sehingga konfigurasi rewrite ini perlu dipertahankan.
+5. Upload proyek Laravel termasuk `vendor/` dan aset `public/build/` ke `htdocs`; jangan upload `.git/` atau `node_modules/`. Root [.htaccess](.htaccess) mengarahkan request ke `public/` dan menolak akses langsung ke `.env`, `.git/`, serta file/folder internal. InfinityFree memakai `htdocs` sebagai document root tetap, sehingga konfigurasi rewrite ini perlu dipertahankan.
 6. Setelah upload, uji halaman, API, login admin, form kontak, gambar/aset, dan pastikan `/.env`, `/composer.json`, serta `/vendor/` merespons 403/404. Jangan aktifkan akses publik sebelum kata sandi demo admin pada database diganti.
 
 Batasan resmi free hosting mencakup tidak ada cron job, proses background/queue worker, WebSocket, atau Artisan di server; ada pula batas CPU, memori, jumlah file, dan ukuran file PHP. Panduan: [How to install a Laravel site on InfinityFree](https://forum.infinityfree.com/docs?topic=118578). Folder htdocs dan rewrite rules harus diuji pada akun aktual sebelum dianggap aman untuk produksi.
@@ -141,6 +141,7 @@ Pada endpoint daftar proyek, relasi `skills` diambil melalui eager loading (`wit
 | POST | `/api/portfolio/messages` | Validasi dan simpan pesan kontak |
 | POST | `/api/login` | Login admin dan penerbitan token |
 | POST | `/api/logout` | Cabut token saat ini |
+| GET | `/admin/login` | Halaman login admin |
 | CRUD | `/api/v1/admin/projects` | CRUD proyek terproteksi; hapus memakai soft delete |
 | POST | `/api/v1/admin/projects/{id}/restore` | Pulihkan proyek yang dihapus |
 | CRUD | `/api/admin/skills` | CRUD keahlian terproteksi |
@@ -149,11 +150,11 @@ POST pesan menerima `sender_name`, `sender_email`, `subject`, dan `body`. Berhas
 
 ### Pengujian manual dan bukti pengumpulan
 
-Jalankan `php artisan route:list --path=api/portfolio`, lalu uji enam endpoint GET, slug tidak ada (404), POST valid (201), POST invalid (422), serta login dan CRUD admin di Postman/Thunder Client. Sertakan screenshot hasil uji dan record pesan yang tersimpan di README/laporan pengumpulan; bukti tersebut belum disertakan karena perlu diambil dari database dan kredensial lokal pengguna.
+Impor `postman/portfolio-api.postman_collection.json` ke Postman, jalankan `php artisan serve` dan `php artisan migrate --seed`, lalu uji endpoint GET, slug tidak ada (404), POST valid (201), dan POST invalid (422). Sertakan screenshot hasil uji dan record pesan yang tersimpan di README/laporan pengumpulan; bukti tersebut tetap perlu diambil dari aplikasi dan database lokalmu.
 
 ## Admin dan keamanan
 
-- Halaman admin: `/admin`.
+- Halaman admin/login: `/admin` atau `/admin/login`.
 - Akun latihan lokal: `admin@demo.com` / `password123`. Ganti atau hapus sebelum dipublikasikan.
 - Token dikirim sebagai `Authorization: Bearer <token>`; mutasi admin mensyaratkan token Sanctum dan izin admin.
 - Jangan unggah `.env` atau memakai kredensial demo pada layanan publik.
