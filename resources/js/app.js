@@ -151,7 +151,7 @@ async function loadProfile() {
     }
 
     if (profile.photo_url) {
-        const image = document.querySelector('.profile-image');
+        const image = document.querySelector('#profileImage');
         const imageUrl = safeUrl(profile.photo_url);
         if (image && imageUrl) {
             image.src = imageUrl;
@@ -190,8 +190,8 @@ function renderSkills(skills) {
     }
 
     for (const [category, categorySkills] of categories) {
-        const card = createElement('article', 'skill-category rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
-        card.append(createElement('h3', 'mb-4 text-lg font-bold', category));
+        const card = createElement('article', 'rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
+        card.append(createElement('h3', 'mb-4 text-lg font-bold text-slate-900', category));
         const list = createElement('div', 'flex flex-wrap gap-2');
 
         for (const skill of categorySkills) {
@@ -220,12 +220,12 @@ function renderProjects(projects) {
     projectList.replaceChildren();
 
     for (const project of projects) {
-        const article = createElement('article', 'project-card overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl');
-        const imageWrapper = createElement('div', 'project-image-wrapper relative aspect-video overflow-hidden bg-slate-100');
+        const article = createElement('article', 'group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl');
+        const imageWrapper = createElement('div', 'relative aspect-video overflow-hidden bg-slate-100');
         const imageUrl = safeUrl(project.thumbnail_url ?? project.image_url);
 
         if (imageUrl) {
-            const image = createElement('img', 'project-image h-full w-full object-cover');
+            const image = createElement('img', 'h-full w-full object-cover transition duration-300 group-hover:scale-105');
             image.src = imageUrl;
             image.alt = `Gambar proyek ${project.title}`;
             image.loading = 'lazy';
@@ -245,19 +245,19 @@ function renderProjects(projects) {
             ));
         }
 
-        imageWrapper.append(createElement('span', 'project-index absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold', project.category ?? 'Project'));
-        const content = createElement('div', 'project-content grid gap-3 p-5');
+        imageWrapper.append(createElement('span', 'absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm', project.category ?? 'Project'));
+        const content = createElement('div', 'grid h-full gap-3 p-5');
         content.append(createElement('h3', 'text-xl font-bold', project.title));
         content.append(createElement('p', 'text-sm leading-6 text-slate-600', project.summary ?? project.description));
 
         const technologies = project.skills?.map((skill) => skill.name) ?? project.tech_stack ?? [];
-        const badges = createElement('div', 'tech-badges flex flex-wrap gap-2');
+        const badges = createElement('div', 'flex flex-wrap gap-2');
         for (const technology of technologies) {
             badges.append(createElement('span', 'rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800', `#${technology}`));
         }
         content.append(badges);
 
-        const links = createElement('div', 'project-links flex flex-wrap gap-4 text-sm font-semibold');
+        const links = createElement('div', 'mt-auto flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-sm font-semibold');
         for (const [url, label] of [
             [project.github_url ?? project.repository_url, 'GitHub Repository ↗'],
             [project.demo_url, 'Lihat Demo ↗'],
@@ -298,9 +298,9 @@ function renderExperiences(experiences) {
 
     container.replaceChildren();
     for (const experience of experiences) {
-        const item = createElement('article', 'timeline-item');
-        item.append(createElement('div', 'timeline-marker'));
-        const card = createElement('div', 'timeline-card rounded-xl border border-slate-200 bg-white p-6 shadow-sm');
+        const item = createElement('article', 'relative pb-2 pl-5 last:pb-0');
+        item.append(createElement('span', 'absolute -left-[1.7rem] top-1 size-4 rounded-full border-4 border-white bg-blue-600 shadow-sm'));
+        const card = createElement('div', 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm');
         const startDate = experience.start_date ? new Date(experience.start_date).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '';
         const endDate = experience.is_current || !experience.end_date
             ? 'Sekarang'
@@ -328,7 +328,7 @@ function renderCertificates(certificates) {
 
     container.replaceChildren();
     for (const certificate of certificates) {
-        const card = createElement('article', 'certificate-card grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
+        const card = createElement('article', 'grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
         const year = certificate.issued_date ? new Date(certificate.issued_date).getFullYear() : '';
         card.append(createElement('span', 'certificate-year text-xs font-bold uppercase tracking-wider text-blue-700', year ? `TAHUN: ${year}` : 'SERTIFIKAT'));
         card.append(createElement('h3', 'text-lg font-bold', certificate.title));
@@ -469,12 +469,12 @@ if (contactForm) {
                 body: JSON.stringify(payload),
             });
             status.textContent = response.message;
-            status.className = 'form-status mt-3 text-sm font-medium text-emerald-700';
+            status.className = 'mt-3 text-sm font-medium text-emerald-700';
             showToast(response.message);
             contactForm.reset();
         } catch (error) {
             status.textContent = error.message;
-            status.className = 'form-status mt-3 text-sm font-medium text-red-700';
+            status.className = 'mt-3 text-sm font-medium text-red-700';
             showToast(error.message, 'error');
 
             for (const [field, messages] of Object.entries(error.payload?.errors ?? {})) {

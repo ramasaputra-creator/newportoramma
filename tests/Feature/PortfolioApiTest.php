@@ -170,7 +170,9 @@ class PortfolioApiTest extends TestCase
             ->assertSee('IF 24 Cx')
             ->assertSee('Universitas Teknokrat Indonesia')
             ->assertSee('11 Agustus 2006')
-            ->assertSee('Laravel');
+            ->assertSee('Laravel')
+            ->assertSee('sm:grid-cols-2', false)
+            ->assertSee('lg:grid-cols-3', false);
 
         $this->get('/contact')
             ->assertOk()
