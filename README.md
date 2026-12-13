@@ -10,6 +10,7 @@ Aplikasi portofolio pembelajaran dengan Laravel, Tailwind CSS v4, MySQL, REST AP
 - **Modul 5a/5b:** endpoint GET/POST, response JSON, validasi FormRequest, sanitasi input, status HTTP, dan rate limit tersedia.
 - **Modul 6:** Fetch untuk data dan form kontak, loading skeleton, validasi inline, toast, pencarian debounce, fallback gambar, serta widget GitHub opsional tersedia.
 - **Modul 7:** login/logout Sanctum, proteksi endpoint, CRUD proyek/skill, soft delete dan pemulihan proyek, pratinjau gambar, serta dialog konfirmasi hapus tersedia.
+- **Modul 8:** asset produksi dan aturan `.htaccess` disiapkan, tetapi deployment cloud, database remote, URL HTTPS, dan uji hardening live belum selesai.
 
 ### Informasi pengumpulan yang perlu dilengkapi
 
@@ -17,8 +18,8 @@ Aplikasi portofolio pembelajaran dengan Laravel, Tailwind CSS v4, MySQL, REST AP
 - Profil publik memakai email `ramasaputratekno@gmail.com` dan GitHub `https://github.com/ramasaputra-creator`; LinkedIn tidak diberikan.
 - Pengalaman, proyek, dan sertifikat masih berisi contoh pembelajaran; ganti dengan data milikmu. Sertifikat contoh tetap diberi label dan bukan bukti sertifikat asli. CV saat ini masih berkas contoh.
 - Screenshot Postman/Thunder Client, halaman welcome beserta identitas, database, dan Tinker belum dibuat. Jalankan aplikasi dan ambil bukti asli; jangan memakai contoh data sebagai bukti pribadi.
-- Folder kerja ini belum memiliki repository Git. Branch modul, commit, visibilitas public, dan push belum dapat diverifikasi dari folder ini.
-- Hosting gratis InfinityFree dipilih, tetapi akun hosting dan domain belum disiapkan. Deployment memerlukan pembuatan akun, subdomain, database, lalu upload FTP manual; jangan kirim kata sandi atau rahasia hosting.
+- Repository GitHub `ramasaputra-creator/newportoramma` sudah dikonfigurasi. Branch tugas yang sudah dikirim: `Lat-3_LandingPage`, `Lat-4a_SetupLaravel`, `Lat-4b_DatabaseModel`, `Lat-5a_RestAPI_GET`, `Lat-5b_RestAPI_POST`, `Lat-6_FetchIntegrasi`, `Lat-7_AdminCRUD`, dan `Lat-8_Deployment`. Pastikan visibilitas repository disetel ke **Public** pada GitHub.
+- Hosting gratis InfinityFree dipilih sebelumnya, tetapi rubrik Modul 8 meminta Railway/Render dan cloud database. Akun/subdomain hosting belum disiapkan; pilihan hosting perlu dipastikan sebelum deployment. Jangan kirim kata sandi atau rahasia hosting.
 - Dump SQL sudah diuji pada MySQL 8.4 di skema validasi sementara, dengan jumlah data: 1 profil, 7 skill, 3 proyek, 8 relasi pivot, 2 pengalaman, dan 2 sertifikat. Skema uji telah dihapus setelah verifikasi.
 
 ## Persyaratan dan versi
