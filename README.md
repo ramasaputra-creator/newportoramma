@@ -4,7 +4,7 @@ Aplikasi portofolio pembelajaran dengan Laravel, Tailwind CSS v4, MySQL, REST AP
 
 ## Status terhadap modul
 
-- **Modul 3:** halaman responsif, navbar mobile, hero, skills, proyek, pengalaman, sertifikat, form kontak, footer, dan interaksi Tailwind tersedia. Isi seed selain skill/foto adalah data latihan dan harus diganti dengan informasi nyata sebelum dikumpulkan.
+- **Modul 3:** halaman responsif, navbar mobile, hero, skills, proyek, pengalaman, sertifikat, form kontak, footer, dan interaksi Tailwind tersedia. Mode terang/malam dapat diganti dari tombol tema dan preferensi tersimpan antarhalaman. Isi seed selain skill/foto adalah data latihan dan harus diganti dengan informasi nyata sebelum dikumpulkan.
 - **Modul 4a:** konfigurasi Laravel dan file SQL MySQL tersedia. Rubrik meminta Laravel 10/11 dan PHP 8.2–8.4, sedangkan proyek saat ini memakai Laravel 13 dan PHP 8.5.12. InfinityFree menyediakan PHP 8.4 pada free hosting menurut pengumuman resminya; dependency terkunci membutuhkan PHP minimal 8.4.1. Versi Laravel tidak diturunkan karena downgrade dependency berisiko merusak aplikasi.
 - **Modul 4b:** migration, model, factory, seeder, relasi pivot, dan SQL impor tersedia.
 - **Modul 5a/5b:** endpoint GET/POST, response JSON, validasi FormRequest, sanitasi input, status HTTP, dan rate limit tersedia.
@@ -101,6 +101,7 @@ Batasan resmi free hosting mencakup tidak ada cron job, proses background/queue 
 | `php artisan route:list --path=api` | Memeriksa route API yang terdaftar |
 | `php artisan test --compact` | Menjalankan feature test |
 | `php artisan config:clear` | Membersihkan cache konfigurasi setelah perubahan `.env` |
+| `php artisan portfolio:create-admin` (`php artisan admin:create`) | Membuat akun administrator dan meminta password secara tersembunyi |
 
 ## Database dan relasi
 

@@ -9,7 +9,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
-#[Signature('portfolio:create-admin')]
+#[Signature('portfolio:create-admin', aliases: ['admin:create'])]
 #[Description('Create a portfolio administrator account')]
 class CreateAdminUser extends Command
 {

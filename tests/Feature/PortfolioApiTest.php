@@ -171,16 +171,19 @@ class PortfolioApiTest extends TestCase
             ->assertSee('Universitas Teknokrat Indonesia')
             ->assertSee('11 Agustus 2006')
             ->assertSee('Laravel')
+            ->assertSee('data-theme-toggle', false)
             ->assertSee('sm:grid-cols-2', false)
             ->assertSee('lg:grid-cols-3', false);
 
         $this->get('/contact')
             ->assertOk()
-            ->assertSee('contactForm', false);
+            ->assertSee('contactForm', false)
+            ->assertSee('data-theme-toggle', false);
 
         $this->get('/admin')
             ->assertOk()
             ->assertSee('Portfolio CMS')
+            ->assertSee('data-theme-toggle', false)
             ->assertSee('projectImagePreview', false)
             ->assertSee('projectDeleteDialog', false);
 

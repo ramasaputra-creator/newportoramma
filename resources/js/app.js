@@ -1,3 +1,28 @@
+function initializeTheme() {
+    const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+    const updateThemeButtons = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+
+        for (const button of themeButtons) {
+            button.setAttribute('aria-pressed', String(isDark));
+            button.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode malam');
+            button.querySelector('[data-theme-icon]').textContent = isDark ? '☀' : '☾';
+            button.querySelector('[data-theme-label]').textContent = isDark ? 'Mode terang' : 'Mode malam';
+        }
+    };
+
+    updateThemeButtons();
+    for (const button of themeButtons) {
+        button.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+            updateThemeButtons();
+        });
+    }
+}
+
+initializeTheme();
+
 function createElement(tag, className = '', text = '') {
     const element = document.createElement(tag);
 
@@ -190,12 +215,12 @@ function renderSkills(skills) {
     }
 
     for (const [category, categorySkills] of categories) {
-        const card = createElement('article', 'rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
-        card.append(createElement('h3', 'mb-4 text-lg font-bold text-slate-900', category));
+        const card = createElement('article', 'rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900');
+        card.append(createElement('h3', 'mb-4 text-lg font-bold text-slate-900 dark:text-white', category));
         const list = createElement('div', 'flex flex-wrap gap-2');
 
         for (const skill of categorySkills) {
-            const badge = createElement('span', 'rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200', skill.name);
+            const badge = createElement('span', 'rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700', skill.name);
             badge.title = skill.level ?? '';
             list.append(badge);
         }
@@ -220,8 +245,8 @@ function renderProjects(projects) {
     projectList.replaceChildren();
 
     for (const project of projects) {
-        const article = createElement('article', 'group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl');
-        const imageWrapper = createElement('div', 'relative aspect-video overflow-hidden bg-slate-100');
+        const article = createElement('article', 'group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900');
+        const imageWrapper = createElement('div', 'relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800');
         const imageUrl = safeUrl(project.thumbnail_url ?? project.image_url);
 
         if (imageUrl) {
@@ -232,7 +257,7 @@ function renderProjects(projects) {
             image.addEventListener('error', () => {
                 image.replaceWith(createElement(
                     'div',
-                    'flex h-full w-full items-center justify-center bg-slate-100 px-4 text-center text-sm text-slate-500',
+                    'flex h-full w-full items-center justify-center bg-slate-100 px-4 text-center text-sm text-slate-500 dark:bg-slate-800 dark:text-slate-400',
                     'Pratinjau proyek tidak tersedia',
                 ));
             }, { once: true });
@@ -240,24 +265,24 @@ function renderProjects(projects) {
         } else {
             imageWrapper.append(createElement(
                 'div',
-                'flex h-full w-full items-center justify-center bg-slate-100 px-4 text-center text-sm text-slate-500',
+                'flex h-full w-full items-center justify-center bg-slate-100 px-4 text-center text-sm text-slate-500 dark:bg-slate-800 dark:text-slate-400',
                 'Pratinjau proyek belum ditambahkan',
             ));
         }
 
-        imageWrapper.append(createElement('span', 'absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm', project.category ?? 'Project'));
+        imageWrapper.append(createElement('span', 'absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm dark:bg-slate-900/90 dark:text-slate-200', project.category ?? 'Project'));
         const content = createElement('div', 'grid h-full gap-3 p-5');
-        content.append(createElement('h3', 'text-xl font-bold', project.title));
-        content.append(createElement('p', 'text-sm leading-6 text-slate-600', project.summary ?? project.description));
+        content.append(createElement('h3', 'text-xl font-bold text-slate-900 dark:text-white', project.title));
+        content.append(createElement('p', 'text-sm leading-6 text-slate-600 dark:text-slate-300', project.summary ?? project.description));
 
         const technologies = project.skills?.map((skill) => skill.name) ?? project.tech_stack ?? [];
         const badges = createElement('div', 'flex flex-wrap gap-2');
         for (const technology of technologies) {
-            badges.append(createElement('span', 'rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800', `#${technology}`));
+            badges.append(createElement('span', 'rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950 dark:text-blue-200', `#${technology}`));
         }
         content.append(badges);
 
-        const links = createElement('div', 'mt-auto flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-sm font-semibold');
+        const links = createElement('div', 'mt-auto flex flex-wrap gap-4 border-t border-slate-100 pt-3 text-sm font-semibold dark:border-slate-700');
         for (const [url, label] of [
             [project.github_url ?? project.repository_url, 'GitHub Repository ↗'],
             [project.demo_url, 'Lihat Demo ↗'],
@@ -299,18 +324,18 @@ function renderExperiences(experiences) {
     container.replaceChildren();
     for (const experience of experiences) {
         const item = createElement('article', 'relative pb-2 pl-5 last:pb-0');
-        item.append(createElement('span', 'absolute -left-[1.7rem] top-1 size-4 rounded-full border-4 border-white bg-blue-600 shadow-sm'));
-        const card = createElement('div', 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm');
+        item.append(createElement('span', 'absolute -left-[1.7rem] top-1 size-4 rounded-full border-4 border-white bg-blue-600 shadow-sm dark:border-slate-950'));
+        const card = createElement('div', 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900');
         const startDate = experience.start_date ? new Date(experience.start_date).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }) : '';
         const endDate = experience.is_current || !experience.end_date
             ? 'Sekarang'
             : new Date(experience.end_date).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
 
         card.append(createElement('span', 'timeline-period text-sm font-semibold text-blue-700', `${startDate} — ${endDate}`));
-        card.append(createElement('h3', 'mt-2 text-lg font-bold', experience.title));
-        card.append(createElement('h4', 'mt-1 text-sm font-medium text-slate-600', `${experience.organization} · ${experience.type}`));
+        card.append(createElement('h3', 'mt-2 text-lg font-bold text-slate-900 dark:text-white', experience.title));
+        card.append(createElement('h4', 'mt-1 text-sm font-medium text-slate-600 dark:text-slate-300', `${experience.organization} · ${experience.type}`));
         if (experience.description) {
-            card.append(createElement('p', 'mt-3 text-sm leading-6 text-slate-600', experience.description));
+            card.append(createElement('p', 'mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300', experience.description));
         }
         item.append(card);
         container.append(item);
@@ -328,13 +353,13 @@ function renderCertificates(certificates) {
 
     container.replaceChildren();
     for (const certificate of certificates) {
-        const card = createElement('article', 'grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg');
+        const card = createElement('article', 'grid content-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900');
         const year = certificate.issued_date ? new Date(certificate.issued_date).getFullYear() : '';
         card.append(createElement('span', 'certificate-year text-xs font-bold uppercase tracking-wider text-blue-700', year ? `TAHUN: ${year}` : 'SERTIFIKAT'));
-        card.append(createElement('h3', 'text-lg font-bold', certificate.title));
-        card.append(createElement('p', 'text-sm text-slate-600', certificate.issuer));
+        card.append(createElement('h3', 'text-lg font-bold text-slate-900 dark:text-white', certificate.title));
+        card.append(createElement('p', 'text-sm text-slate-600 dark:text-slate-300', certificate.issuer));
         if (certificate.description) {
-            card.append(createElement('p', 'text-sm leading-6 text-slate-600', certificate.description));
+            card.append(createElement('p', 'text-sm leading-6 text-slate-600 dark:text-slate-300', certificate.description));
         }
         const url = safeUrl(certificate.credential_url);
         if (url) {
@@ -469,12 +494,12 @@ if (contactForm) {
                 body: JSON.stringify(payload),
             });
             status.textContent = response.message;
-            status.className = 'mt-3 text-sm font-medium text-emerald-700';
+            status.className = 'mt-3 text-sm font-medium text-emerald-700 dark:text-emerald-300';
             showToast(response.message);
             contactForm.reset();
         } catch (error) {
             status.textContent = error.message;
-            status.className = 'mt-3 text-sm font-medium text-red-700';
+            status.className = 'mt-3 text-sm font-medium text-red-700 dark:text-red-300';
             showToast(error.message, 'error');
 
             for (const [field, messages] of Object.entries(error.payload?.errors ?? {})) {
@@ -577,12 +602,12 @@ if (adminApp) {
             option.value = skill.id;
             projectSkills.append(option);
 
-            const row = createElement('article', 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm');
+            const row = createElement('article', 'flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900');
             const details = createElement('div');
-            details.append(createElement('h3', 'font-semibold', skill.name));
-            details.append(createElement('p', 'mt-1 text-sm text-slate-600', `${skill.category} · ${skill.level}`));
+            details.append(createElement('h3', 'font-semibold text-slate-900 dark:text-white', skill.name));
+            details.append(createElement('p', 'mt-1 text-sm text-slate-600 dark:text-slate-300', `${skill.category} · ${skill.level}`));
             const actions = createElement('div', 'flex gap-2');
-            const editButton = createElement('button', 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium', 'Edit');
+            const editButton = createElement('button', 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium dark:border-slate-700 dark:text-slate-200', 'Edit');
             editButton.type = 'button';
             editButton.addEventListener('click', () => {
                 skillForm.elements.name.value = skill.name;
@@ -615,7 +640,7 @@ if (adminApp) {
         }
 
         if (!payload.data.length) {
-            skillList.append(createElement('p', 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600', 'Belum ada keahlian.'));
+            skillList.append(createElement('p', 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600 dark:border-slate-700 dark:text-slate-300', 'Belum ada keahlian.'));
         }
     }
 
@@ -624,13 +649,13 @@ if (adminApp) {
         projectList.replaceChildren();
 
         for (const project of payload.data) {
-            const row = createElement('article', 'flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between');
+            const row = createElement('article', 'flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:flex-row sm:items-center sm:justify-between');
             const details = createElement('div', 'min-w-0');
-            details.append(createElement('h3', 'font-semibold text-slate-900', project.title));
-            details.append(createElement('p', 'mt-1 text-sm text-slate-600', project.description));
+            details.append(createElement('h3', 'font-semibold text-slate-900 dark:text-white', project.title));
+            details.append(createElement('p', 'mt-1 text-sm text-slate-600 dark:text-slate-300', project.description));
             details.append(createElement(
                 'p',
-                'mt-2 text-xs font-medium text-slate-500',
+                'mt-2 text-xs font-medium text-slate-500 dark:text-slate-400',
                 project.is_deleted ? 'Dihapus · dapat dipulihkan' : (project.is_published ? 'Dipublikasikan' : 'Draft'),
             ));
 
@@ -649,7 +674,7 @@ if (adminApp) {
                 });
                 actions.append(restoreButton);
             } else {
-                const editButton = createElement('button', 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50', 'Edit');
+                const editButton = createElement('button', 'rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800', 'Edit');
                 editButton.type = 'button';
                 editButton.addEventListener('click', () => {
                     projectForm.elements.title.value = project.title;
@@ -687,7 +712,7 @@ if (adminApp) {
         }
 
         if (!payload.data.length) {
-            projectList.append(createElement('p', 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600', 'Belum ada proyek. Tambahkan proyek pertama melalui formulir.'));
+            projectList.append(createElement('p', 'rounded-xl border border-dashed border-slate-300 p-6 text-center text-slate-600 dark:border-slate-700 dark:text-slate-300', 'Belum ada proyek. Tambahkan proyek pertama melalui formulir.'));
         }
     }
 
